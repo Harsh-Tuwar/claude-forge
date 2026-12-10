@@ -1,0 +1,8 @@
+# Plugins switched off (enabledPlugins: false). Only applied if the plugin is not already set.
+whatsapp-claude-channel@whatsapp-claude-plugin
+stripe@anthropic-plugin-directory
+cloudflare@cloudflare
+marketings@claude-code-skills
+business-growth-skills@claude-code-skills
+product-skills@claude-code-skills
+engineering-advanced-skills@claude-code-skills

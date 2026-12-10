@@ -8,6 +8,7 @@ Portable Claude Code setup. Each top-level folder is a module with its own `inst
 |---|---|
 | [convos](convos/) | Cross-session topic log: INDEX of topics, short STATUS per topic, daily logs, hooks that load context and nag to log |
 | [statusline](statusline/) | Calm, zero-subprocess status line: model, effort, folder + branch, context bar, plan limits |
+| [skill-diet](skill-diet/) | Hides rarely used skills from Claude's list to save context; a generated index lets Claude still find and use them |
 
 ## For agents: set this up on a new machine
 
@@ -33,8 +34,9 @@ It prints `== <module>` and `<module> installed.` for each. Any other output or 
 
 **4. Verify.** Every line must print as described.
 
-    ls -l ~/.claude/hooks/convos.py ~/.claude/hooks/statusline.sh   # both: symlinks into ~/source/claude-forge
-    grep -n 'claude-forge/convos/CONVOS.md' ~/.claude/CLAUDE.md      # exactly one @import line
+    ls -l ~/.claude/hooks/convos.py ~/.claude/hooks/statusline.sh ~/.claude/scripts/build-skills-index.py   # all: symlinks into ~/source/claude-forge
+    python3 -I ~/.claude/scripts/build-skills-index.py --test && grep -c '^## ' ~/.claude/skills-index.md   # ok, then a section count > 1
+    grep -nE 'claude-forge/(convos/CONVOS|skill-diet/SKILLDIET).md' ~/.claude/CLAUDE.md   # exactly two @import lines
     python3 -c "import json,os;s=json.load(open(os.path.expanduser('~/.claude/settings.json')));print(s['statusLine']['command']);print(sorted(e for e,a in s['hooks'].items() if any('convos.py' in h['command'] for x in a for h in x['hooks'])))"
                                                                      # bash .../statusline.sh, then [SessionEnd, SessionStart, Stop, UserPromptSubmit]
     echo '{"model":{"display_name":"Test"}}' | bash ~/.claude/hooks/statusline.sh; echo   # prints "Test · <folder> ..."
@@ -48,13 +50,16 @@ It prints `== <module>` and `<module> installed.` for each. Any other output or 
 | `~/.claude/hooks/convos.py`, `~/.claude/hooks/statusline.sh` | symlinks into this repo | an existing real `statusline.sh` -> `statusline.sh.bak-forge` |
 | `~/.claude/CLAUDE.md` | appends `@<repo>/convos/CONVOS.md` (rules), replacing any older import of `CONVOS.md` | none (one line) |
 | `~/.claude/settings.json` | adds 4 convos hooks, sets `statusLine` | `settings.json.bak-convos-install`, `settings.json.bak-statusline-install` |
+| `~/.claude/scripts/build-skills-index.py` | symlink into this repo; writes `~/.claude/skills-index.md` at session start | existing real file -> `.bak-forge` |
+| `~/.claude/CLAUDE.md` (skill-diet) | appends `@<repo>/skill-diet/SKILLDIET.md` | none |
+| `~/.claude/settings.json` (skill-diet) | adds `skillOverrides` + plugins-off entries (never overrides existing), SessionStart index hook | `settings.json.bak-skilldiet-install` |
 | `~/.claude/convos/INDEX.md` | created empty if missing; never overwritten | - |
 
 Existing settings, hooks and CLAUDE.md content are kept. Re-running adds no duplicates.
 
 ### Undo
 
-Restore `~/.claude/settings.json` from the `.bak-*-install` file, delete the `@.../CONVOS.md` line from `~/.claude/CLAUDE.md`, remove the two symlinks in `~/.claude/hooks/`, and rename `statusline.sh.bak-forge` back if present.
+Restore `~/.claude/settings.json` from the oldest `.bak-*-install` file, delete the `@.../claude-forge/...` lines from `~/.claude/CLAUDE.md`, remove the symlinks in `~/.claude/hooks/` and `~/.claude/scripts/`, and rename any `*.bak-forge` file back.
 
 ## Updating
 
