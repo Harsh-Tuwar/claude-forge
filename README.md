@@ -1,16 +1,16 @@
-# claude-convos
+# claude-forge
 
-Cross-session topic log for Claude Code: an `INDEX.md` of topics, a short `STATUS.md` per topic, and append-only daily logs, kept in `~/.claude/convos/`. Hooks load the right STATUS at session start (by folder) and on each prompt (by alias), nag to log, and queue recovery for sessions that ended unlogged.
+My Claude Code setup, portable across machines. Each folder is a module with its own `install.sh`.
 
-## Install
+## Install everything
 
-    git clone git@github.com:<you>/claude-convos.git ~/source/claude-convos
-    ~/source/claude-convos/install.sh
+    git clone git@github.com:<you>/claude-forge.git ~/source/claude-forge
+    ~/source/claude-forge/install.sh
 
-The script:
-- symlinks `hooks/convos.py` into `~/.claude/hooks/`
-- adds `@<repo>/CONVOS.md` to `~/.claude/CLAUDE.md` (the rules)
-- registers the four hooks in `~/.claude/settings.json` (backup: `settings.json.bak-convos-install`)
-- creates an empty `~/.claude/convos/INDEX.md` if none exists
+Then restart Claude Code. `git pull` picks up changes; re-run `install.sh` when a module is added.
 
-`git pull` updates the hook and the rules. Your logs (`~/.claude/convos/`) are not in this repo.
+## Modules
+
+| module | what it does |
+|---|---|
+| [convos](convos/) | Cross-session topic log: INDEX of topics, short STATUS per topic, daily logs, hooks that load context and nag to log |
