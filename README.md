@@ -14,4 +14,4 @@ Then restart Claude Code. `git pull` picks up changes; re-run `install.sh` when 
 | module | what it does |
 |---|---|
 | [convos](convos/) | Cross-session topic log: INDEX of topics, short STATUS per topic, daily logs, hooks that load context and nag to log |
-| [statusline](statusline/) | Zero-fork status line: caveman/ponytail badges, context tokens + % colored by usage |
+| [statusline](statusline/) | Calm, zero-subprocess status line: model, effort, folder + branch, context bar, plan limits |
